@@ -1,0 +1,9 @@
+﻿venv/
+__pycache__/
+*.pyc
+*.db
+.env
+app_backup.py
+app_backup_before_admin.py
+*.zip
+static/Downloads/

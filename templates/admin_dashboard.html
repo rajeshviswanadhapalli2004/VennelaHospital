@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vennela Hospital</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f3f6fa;
+            font-family: Arial, sans-serif;
+            color: #172b46;
+        }
+
+        header {
+            background: #091b38;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 { margin: 0; }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #c49b4a;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 { margin-bottom: 8px; }
+
+        .stats {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #0000000a;
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 30px;
+            color: #bd913e;
+            margin-top: 10px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px #0000000a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf3;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f0f4f8;
+            color: #17385e;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff2d5;
+            color: #8a641d;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        @media(max-width: 600px) {
+            header { padding: 18px; }
+            main { margin-top: 22px; }
+            .table-box { padding: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>✦ Vennela Hospital Admin</h2>
+    <a class="logout" href="/admin/logout">Logout</a>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome! Manage hospital appointment enquiries here.</p>
+    </div>
+
+    <div class="stats">
+        <span>Total Appointment Enquiries</span>
+        <strong>{{ appointments|length }}</strong>
+    </div>
+
+    <div class="table-box">
+        <h2>Appointment Bookings</h2>
+
+        {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient Name</th>
+                    <th>Mobile</th>
+                    <th>Department</th>
+                    <th>Appointment Date</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in appointments %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.patient_name }}</td>
+                    <td>{{ booking.mobile }}</td>
+                    <td>{{ booking.department }}</td>
+                    <td>{{ booking.appointment_date }}</td>
+                    <td>{{ booking.message or '-' }}</td>
+                    
+<td>
+    <span class="status">{{ booking.status }}</span>
+
+    <form method="POST"
+          action="/admin/appointment/{{ booking.id }}/status"
+          style="margin-top:10px; display:flex; gap:6px;">
+
+        <button type="submit" name="status" value="Confirmed"
+                style="background:#198754;color:white;border:0;padding:8px;border-radius:5px;cursor:pointer;">
+            Confirm
+        </button>
+
+        <button type="submit" name="status" value="Rejected"
+                style="background:#dc3545;color:white;border:0;padding:8px;border-radius:5px;cursor:pointer;">
+            Reject
+        </button>
+    </form>
+</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty">No appointments received yet.</div>
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

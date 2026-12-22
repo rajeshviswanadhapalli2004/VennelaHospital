@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Vennela Hospital</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #07172f, #173e65);
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 32px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px #0004;
+        }
+
+        .logo {
+            text-align: center;
+            color: #b38b3d;
+            font-size: 38px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #102c52;
+            margin-bottom: 8px;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            color: #26364b;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #c49b4a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a77e32;
+        }
+
+        .back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #173e65;
+            text-decoration: none;
+        }
+
+        .error {
+            color: #c62828;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <div class="logo">✦</div>
+
+        <h2>Admin Login</h2>
+        <p>Vennela Hospital Management</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/admin/login">
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter Admin Username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter Admin Password" required>
+
+            <button type="submit">Login Securely</button>
+        </form>
+
+        <a class="back" href="/">← Back to Website</a>
+    </div>
+</body>
+</html>
